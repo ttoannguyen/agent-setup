@@ -51,7 +51,7 @@ chmod +x "$OUT"/orchestration/scripts/*.sh 2>/dev/null || true
 
 # --- Danh mục skill ---
 python3 - "$OUT/skills/index.yml" "$HOME" "$EXAMX" <<'PY'
-import os, re, sys, glob
+import os, re, sys, glob, json
 out, home, examx = sys.argv[1:4]
 groups = [
   ("claude-global", f"{home}/.claude/skills/*/SKILL.md", "~/.claude/skills"),
@@ -73,7 +73,7 @@ with open(out, "w", encoding="utf-8") as f:
         f.write(f"{key}:\n  location: \"{where}\"\n  skills:\n")
         for p in files:
             n, d = meta(p)
-            f.write(f"    - name: {n}\n      description: \"{d.replace(chr(34), chr(39))}\"\n")
+            f.write(f"    - name: {json.dumps(n, ensure_ascii=False)}\n      description: {json.dumps(d, ensure_ascii=False)}\n")
 PY
 
 # --- Kiểm cuối: không lọt secret ---
