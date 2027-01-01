@@ -1,0 +1,76 @@
+# Tổng quan setup agent (Claude Code điều phối, Codex làm việc qua ch-relay, Orca giao việc).
+# File mô tả, không phải file cấu hình được công cụ nào đọc. Chi tiết từng phần ở các thư mục bên cạnh.
+
+machine:
+  os: Windows + WSL2 Ubuntu 24.04 (RAM WSL 6 GB)
+  node: 22 (nvm)
+  tools:
+    claude: ~/.local/bin/claude
+    codex: npm global (@openai/codex), qua nvm
+    orca: orca-ide (Orca desktop trên Windows, CLI do Orca quản lý trong WSL)
+    ch-relay: ~/.ch-relay/ch-relay (chạy nền, service)
+    gh: GitHub CLI, đã đăng nhập
+
+coordinator:            # vai điều phối
+  tool: Claude Code
+  model: opus           # settings.json "model"
+  effort:
+    claude-opus-5-5: high
+    claude-opus-5-6: medium
+  permission_mode: bypassPermissions   # có deny chặn force-push
+  subagents: none       # không dùng subagent Claude; review giao cho worker Codex
+  config:
+    global: claude/global/settings.json
+    project: claude/examx/settings.json   # attribution rỗng, deny secret/migrate/dependency/eval/push nguy hiểm
+  plugins:
+    - superpowers@claude-plugins-official
+  marketplaces:
+    - understand-anything (github Egonex-AI/Understand-Anything)
+
+workers:
+  tool: Codex CLI
+  model: gpt-6.3-astra
+  effort: ultra          # đặt lúc Orca worker-start; mặc định trong config.toml là medium
+  route: ch-relay        # Codex -> http://127.0.0.1:11500/v1 -> tài khoản upstream
+  config: codex/config.toml
+  global_rules: codex/AGENTS.md          # khối do ch-relay quản lý
+  project_rules: claude/examx/AGENTS.md  # Codex đọc AGENTS.md của repo
+  skills: .agents/skills -> .claude/skills (symlink, cùng một bản)
+  slots:
+    laptop:
+      - {id: 1, folder: m08-items-bulk, work: code}
+      - {id: 2, folder: m09-variants, work: code}
+      - {id: 3, work: web/tài liệu nhẹ}
+      - {id: 4, folder: m10-omml, work: web/tài liệu nhẹ, thường làm reviewer}
+    vps:
+      - {id: 5, env: examx-vps, route: "SSH tunnel tới ch-relay trên laptop", work: nhẹ, docker: off, github: none}
+
+limits:
+  codex_workers_parallel: 4
+  ch_relay_streams_per_hour: 8        # mỗi worker-start mở 1 stream; xem activeStreams1h
+  db_test_reviewers_at_once: 1
+  docker_build_parallel: false
+  code_prs_in_ci_at_once: 1
+
+review_by_risk:          # ADR-0062, ADR-0069
+  low:    {reviewer: điều phối tự đọc diff}
+  medium: {reviewer: 1 worker Codex khác tác giả (chỉ đọc), điều phối đọc diff}
+  high:   {reviewer: 1 worker Codex khác tác giả + điều phối review đầy đủ}
+  recheck: "chỉ reviewer tìm ra BLOCKING/MAJOR xem lại, tối đa 3 lần (GIT-29); quá thì báo founder"
+
+merge:
+  who: điều phối
+  when: review đúng mức + CI xanh (ci và pr-meta) trên đúng SHA
+  how: gh pr merge --squash --match-head-commit SHA (orchestration/scripts/merge-loop.sh)
+
+ci:
+  laptop_runner: 2 job nặng (Docker)
+  vps_runner: job nhẹ + Biome, không Docker
+  release: "main -> PR vào production -> build 5 image GHCR -> workflow deploy mở PR ở repo deploy -> Argo CD"
+
+never_exported:          # extract.sh không bao giờ chép
+  - ~/.codex/auth.json
+  - ~/.claude/.credentials.json
+  - ~/.ch-relay/license.key, device.id, *.sqlite
+  - history.jsonl, logs, sessions
+  - .env, ops/env/*.env

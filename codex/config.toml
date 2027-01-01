@@ -1,0 +1,47 @@
+# Managed by ch-relay (undo: ch-relay unsync)
+openai_base_url = "http://127.0.0.1:11500/v1"
+# Managed by ch-relay (undo: ch-relay unsync)
+model_catalog_json = "$HOME/.codex/ch-relay-catalog.json"
+# Managed by ch-relay (undo: ch-relay unsync)
+model = "gpt-6.3-astra"
+#CHR-OFF# openai_base_url = "http://127.0.0.1:11500/v1"
+#CHR-OFF# model_catalog_json = "$HOME/.codex/ch-relay-catalog.json"
+# >>> caveman:native-root
+#CHR-OFF# model_provider = "caveman"
+# <<< caveman:native-root
+
+approvals_reviewer = "user"
+model_reasoning_effort = "medium"
+service_tier = "fast"
+
+#CHR-OFF# show-context-window-usage = true
+# Managed by ch-relay (undo: ch-relay unsync)
+[desktop]
+# Managed by ch-relay (undo: ch-relay unsync)
+show-context-window-usage = true
+[tui]
+screen_reader_detection_done = true
+sidebar_width_percent = 35
+
+[projects."$HOME/code/project"]
+trust_level = "trusted"
+
+[projects."$HOME/code/examx"]
+trust_level = "trusted"
+
+[projects."/mnt/c/Users/$WINUSER"]
+trust_level = "trusted"
+
+[projects."$HOME/code/examx-monitor"]
+trust_level = "trusted"
+
+# >>> caveman:native-tables
+[model_providers.caveman]
+name = "Caveman"
+base_url = "http://127.0.0.1:8787/chatgpt"
+wire_api = "responses"
+requires_openai_auth = "<REDACTED>"
+
+[mcp_servers.caveman]
+command = "$HOME/.caveman/bin/caveman-mcp"
+# <<< caveman:native-tables

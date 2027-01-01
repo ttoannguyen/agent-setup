@@ -1,0 +1,207 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ] && [ -r '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ]; then /bin/sh '$HOME/.codex/.orca/agent-hooks/codex-hook.sh'; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ] && [ -r '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ]; then /bin/sh '$HOME/.codex/.orca/agent-hooks/codex-hook.sh'; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ] && [ -r '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ]; then /bin/sh '$HOME/.codex/.orca/agent-hooks/codex-hook.sh'; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.local/share/caveman-blocks/bin/caveman-blocks hook --harness claude",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ] && [ -r '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ]; then /bin/sh '$HOME/.codex/.orca/agent-hooks/codex-hook.sh'; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ] && [ -r '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ]; then /bin/sh '$HOME/.codex/.orca/agent-hooks/codex-hook.sh'; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ] && [ -r '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ]; then /bin/sh '$HOME/.codex/.orca/agent-hooks/codex-hook.sh'; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ] && [ -r '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ]; then /bin/sh '$HOME/.codex/.orca/agent-hooks/codex-hook.sh'; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ] && [ -r '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ]; then /bin/sh '$HOME/.codex/.orca/agent-hooks/codex-hook.sh'; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ] && [ -r '$HOME/.codex/.orca/agent-hooks/codex-hook.sh' ]; then /bin/sh '$HOME/.codex/.orca/agent-hooks/codex-hook.sh'; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'$HOME/.caveman/bin/caveman-proxy' native-hook codex --adapter '$HOME/.nvm/versions/node/v22.23.5/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '$HOME/.local/bin/node'"
+          }
+        ]
+      }
+    ]
+  }
+}
